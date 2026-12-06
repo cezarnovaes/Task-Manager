@@ -4,6 +4,9 @@ import com.cezar.taskapi.dto.AuthResponse;
 import com.cezar.taskapi.dto.LoginRequest;
 import com.cezar.taskapi.dto.RegisterRequest;
 import com.cezar.taskapi.dto.UserResponse;
+import com.cezar.taskapi.exception.DuplicateResourceException;
+import com.cezar.taskapi.exception.InvalidCredentialsException;
+import com.cezar.taskapi.exception.ResourceNotFoundException;
 import com.cezar.taskapi.model.User;
 import com.cezar.taskapi.repository.UserRepository;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -35,43 +38,37 @@ public class AuthService {
 
     @Transactional
     public AuthResponse register(RegisterRequest request) {
-        // Verificar se email já existe
         if (userRepository.existsByEmail(request.getEmail())) {
-            throw new RuntimeException("Email já cadastrado");
+            throw new DuplicateResourceException("Email is already registered");
         }
 
-        // Criar novo usuário
         User user = new User();
-        user.setName(request.getName());
-        user.setEmail(request.getEmail());
-        user.setPassword(passwordEncoder.encode(request.getPassword())); // Criptografa senha
+        user.setName(request.getName().trim());
+        user.setEmail(request.getEmail().trim().toLowerCase());
+        user.setPassword(passwordEncoder.encode(request.getPassword()));
 
         User savedUser = userRepository.save(user);
-
-        // Gerar token
         String token = jwtService.generateToken(savedUser.getEmail());
 
         return new AuthResponse(token, mapToUserResponse(savedUser));
     }
 
     public AuthResponse login(LoginRequest request) {
+        String normalizedEmail = request.getEmail().trim().toLowerCase();
         try {
-            // Autentica usuário
             authenticationManager.authenticate(
                     new UsernamePasswordAuthenticationToken(
-                            request.getEmail(),
+                            normalizedEmail,
                             request.getPassword()
                     )
             );
         } catch (BadCredentialsException e) {
-            throw new RuntimeException("Email ou senha inválidos");
+            throw new InvalidCredentialsException("Invalid email or password");
         }
 
-        // Busca usuário
-        User user = userRepository.findByEmail(request.getEmail())
-                .orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
+        User user = userRepository.findByEmail(normalizedEmail)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
 
-        // Gera token
         String token = jwtService.generateToken(user.getEmail());
 
         return new AuthResponse(token, mapToUserResponse(user));

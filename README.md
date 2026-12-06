@@ -1,258 +1,214 @@
-# Task Manager API
+# TaskFlow — Engineering Task Manager & REST API
 
 [![CI - Build and Test](https://github.com/cezarnovaes/Task-Manager/actions/workflows/ci.yml/badge.svg)](https://github.com/cezarnovaes/Task-Manager/actions/workflows/ci.yml)
-[![Java](https://img.shields.io/badge/Java-21-orange.svg)](https://openjdk.org/)
-[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2-green.svg)](https://spring.io/projects/spring-boot)
-[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Java 21](https://img.shields.io/badge/Java-21%20LTS-orange.svg)](https://openjdk.org/)
+[![Spring Boot 3.5](https://img.shields.io/badge/Spring%20Boot-3.5.7-6DB33F.svg)](https://spring.io/projects/spring-boot)
+[![PostgreSQL 16](https://img.shields.io/badge/PostgreSQL-16-4169E1.svg)](https://www.postgresql.org/)
+[![React + Vite](https://img.shields.io/badge/React%2019-Vite%20%2B%20TypeScript-06B6D4.svg)](https://vite.dev/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE.txt)
 
-API RESTful completa para gerenciamento de tarefas, desenvolvida com Spring Boot. Inclui autenticação JWT, CRUD completo, paginação, filtros e documentação Swagger.
+A full-stack engineering task management platform featuring a production-ready **Java 21 / Spring Boot 3.5 REST API** (stateless JWT auth, dynamic JPA Specifications search, user-scoped analytics, OpenAPI 3 documentation, Docker Compose) paired with a sleek, Linear-inspired **React + TypeScript + Tailwind CSS** web client with an embedded **Live REST API Inspector**.
 
-## 🚀 Demo
-
-**API em produção:** [https://task-manager-api-2ysn.onrender.com](https://task-manager-api-2ysn.onrender.com)
-
-## ✨ Funcionalidades
-
-- ✅ Autenticação JWT (registro/login)
-- ✅ CRUD completo de tarefas
-- ✅ Paginação e ordenação
-- ✅ Filtros por status e prioridade
-- ✅ Validação de dados
-- ✅ Tratamento global de erros
-- ✅ Documentação Swagger/OpenAPI
-- ✅ Testes unitários e de integração
-
-## 🛠️ Tecnologias
-
-### Backend
-- **Java 17**
-- **Spring Boot 3.2**
-- **Spring Security + JWT**
-- **Spring Data JPA**
-- **PostgreSQL** (produção)
-- **H2 Database** (desenvolvimento)
-- **Maven**
-- **JUnit 5 + Mockito**
-- **Swagger/OpenAPI**
-
-### DevOps
-- **GitHub Actions** (CI/CD)
-- **Docker**
-- **Render** (deploy)
-
-## 📁 Estrutura do Projeto
-
-```
-Task-Manager/
-├── backend/           # API Spring Boot
-│   ├── src/
-│   │   ├── main/
-│   │   │   ├── java/
-│   │   │   │   └── com/cezar/taskapi/
-│   │   │   │       ├── config/        # Configurações (Security, Swagger)
-│   │   │   │       ├── controller/    # Endpoints REST
-│   │   │   │       ├── dto/           # Data Transfer Objects
-│   │   │   │       ├── model/         # Entidades JPA
-│   │   │   │       ├── repository/    # Interfaces de persistência
-│   │   │   │       └── service/       # Lógica de negócio
-│   │   │   └── resources/
-│   │   │       └── application.properties
-│   │   └── test/                      # Testes
-│   └── pom.xml
-├── docs/              # Documentação
-│   └── api/
-│       └── postman_collection.json
-└── README.md
-```
-
-## 🏃 Como Executar
-
-### Pré-requisitos
-- Java 17+
-- Maven 3.8+
-- Git
-
-### Desenvolvimento Local
-
-```bash
-# Clone o repositório
-git clone https://github.com/cezarnovaes/task-manager.git
-cd task-manager
-
-# Entre na pasta do backend
-cd backend
-
-# Execute a aplicação
-./mvnw spring-boot:run
-
-# Ou no Windows
-mvnw.cmd spring-boot:run
-```
-
-A API estará disponível em: `http://localhost:8080`
-
-### Acessar H2 Console (Desenvolvimento)
-- URL: `http://localhost:8080/h2-console`
-- JDBC URL: `jdbc:h2:mem:taskdb;DB_CLOSE_DELAY=-1`
-- User: `sa`
-- Password: *(vazio)*
-
-## 📚 Documentação da API
-
-### Swagger UI
-
-PRODUÇÃO - Acesse: `https://task-manager-api-2ysn.onrender.com/swagger-ui.html`
-DEV - Acesse: `http://localhost:8080/swagger-ui.html`
-
-### Endpoints Principais
-
-#### Autenticação
-| Método | Endpoint | Descrição |
-|--------|----------|-----------|
-| POST | `/api/users/register` | Registrar usuário |
-| POST | `/api/auth/login` | Login (retorna JWT) |
-
-#### Tarefas
-| Método | Endpoint | Descrição |
-|--------|----------|-----------|
-| GET | `/api/tasks` | Listar tarefas (paginado) |
-| GET | `/api/tasks/{id}` | Buscar tarefa por ID |
-| POST | `/api/tasks` | Criar tarefa |
-| PUT | `/api/tasks/{id}` | Atualizar tarefa |
-| DELETE | `/api/tasks/{id}` | Deletar tarefa |
-
-#### Parâmetros de Query (GET /api/tasks)
-| Parâmetro | Tipo | Descrição |
-|-----------|------|-----------|
-| `status` | String | Filtrar por status: `PENDING`, `IN_PROGRESS`, `COMPLETED`, `CANCELLED` |
-| `page` | Integer | Número da página (começa em 0) |
-| `size` | Integer | Itens por página (default: 10) |
-| `sortBy` | String | Campo para ordenação: `title`, `createdAt`, `priority` |
-| `direction` | String | Direção: `ASC` ou `DESC` |
-
-### Exemplos de Requisições
-
-#### Registrar Usuário
-```bash
-curl -X POST http://localhost:8080/api/users/register \
-  -H "Content-Type: application/json" \
-  -d '{
-    "name": "João Silva",
-    "email": "joao@email.com",
-    "password": "senha123"
-  }'
-```
-
-#### Criar Tarefa
-```bash
-curl -X POST "http://localhost:8080/api/tasks?userId=1" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "title": "Estudar Spring Boot",
-    "description": "Completar tutorial",
-    "priority": "HIGH",
-    "status": "IN_PROGRESS"
-  }'
-```
-
-#### Listar Tarefas com Filtros
-```bash
-curl "http://localhost:8080/api/tasks?userId=1&status=PENDING&page=0&size=5&sortBy=createdAt&direction=DESC"
-```
-
-### Postman Collection
-Importe a collection completa: [`docs/api/postman_collection.json`](docs/api/postman_collection.json)
-
-## 🧪 Testes
-
-```bash
-cd backend
-
-# Executar todos os testes
-./mvnw test
-
-# Executar com cobertura
-./mvnw test jacoco:report
-```
-
-Relatório de cobertura: `backend/target/site/jacoco/index.html`
-
-## 🐳 Docker
-
-```bash
-# Build da imagem
-docker build -t task-manager-api ./backend
-
-# Executar container
-docker run -p 8080:8080 task-manager-api
-
-# Ou usar docker-compose (com PostgreSQL)
-docker-compose up -d
-```
-
-## 🚀 Deploy
-
-### Render (Recomendado - Gratuito)
-1. Conecte seu repositório GitHub ao Render
-2. Configure as variáveis de ambiente:
-   - `SPRING_PROFILES_ACTIVE=prod`
-   - `DATABASE_URL` (PostgreSQL do Render)
-   - `JWT_SECRET` (sua chave secreta)
-3. Deploy automático a cada push na `main`
-
-## 📊 Modelo de Dados
-
-```
-┌─────────────────┐       ┌─────────────────────┐
-│      User       │       │        Task         │
-├─────────────────┤       ├─────────────────────┤
-│ id              │───┐   │ id                  │
-│ name            │   │   │ title               │
-│ email           │   │   │ description         │
-│ password        │   └──<│ user_id (FK)        │
-│ created_at      │       │ status              │
-└─────────────────┘       │ priority            │
-                          │ due_date            │
-                          │ created_at          │
-                          │ updated_at          │
-                          └─────────────────────┘
-```
-
-## 🗺️ Roadmap
-
-- [x] CRUD de usuários
-- [x] CRUD de tarefas
-- [x] Paginação e filtros
-- [x] Validações
-- [x] Autenticação JWT
-- [x] Documentação Swagger
-- [x] Testes unitários
-- [x] Testes de integração
-- [x] Docker
-- [x] CI/CD (GitHub Actions)
-- [x] Deploy (Render)
-- [ ] Frontend React
-
-## 🤝 Contribuindo
-
-1. Fork o projeto
-2. Crie sua branch (`git checkout -b feature/nova-feature`)
-3. Commit suas mudanças (`git commit -m 'Add: nova feature'`)
-4. Push para a branch (`git push origin feature/nova-feature`)
-5. Abra um Pull Request
-
-## 📝 Licença
-
-Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
-
-## 👤 Autor
-
-**Cézar Novaes**
-
-- GitHub: [@cezarnovaes](https://github.com/cezarnovaes)
-- LinkedIn: [Cézar Novaes](https://linkedin.com/in/cezar-novaes-12a898193/)
-- Email: cezarnovaes14@gmail.com
+> **Live Interactive Demo:** [https://tasks.seusiteup.com.br](https://tasks.seusiteup.com.br)
+> *(Opens directly in Interactive Demo Sandbox with zero signup wall — edits persist in `localStorage` while mirroring every Spring Boot REST request in the built-in API Inspector.)*
 
 ---
 
-⭐ Se este projeto te ajudou, considere dar uma estrela!
+## Architecture Overview
+
+```text
+┌────────────────────────────────────────────────────────────────────────────┐
+│                     React 19 + TypeScript + Vite + Tailwind                │
+│   ┌──────────────┐   ┌───────────────────┐   ┌─────────────────────────┐   │
+│   │ KPI Bar      │   │ Kanban & Table UI │   │ Live REST API Inspector │   │
+│   └──────────────┘   └───────────────────┘   └─────────────────────────┘   │
+│     • Interactive Demo Sandbox (localStorage) when VITE_API_URL is unset   │
+│     • Live JWT Bearer Client when VITE_API_URL points to Spring Boot       │
+└────────────────────────────────────┬───────────────────────────────────────┘
+                                     │ HTTPS / JSON (Bearer JWT + CORS)
+                                     ▼
+┌────────────────────────────────────────────────────────────────────────────┐
+│                   Spring Boot 3.5 API (Java 21 LTS)                        │
+│                                                                            │
+│   JwtAuthenticationFilter ──► SecurityFilterChain (Stateless / BCrypt)     │
+│                                      │                                     │
+│     ┌────────────────────────────────┴───────────────────────────────┐     │
+│     ▼                       ▼                        ▼               ▼     │
+│  AuthController       TaskController           UserController   HealthCtrl │
+│  /api/auth/*          /api/tasks/**            /api/users/*     /api/health│
+│                             │                                              │
+│                             ▼                                              │
+│                        TaskService                                         │
+│         (Ownership Guards · JPA Specifications · Stats Aggregation)        │
+│                             │                                              │
+│                             ▼                                              │
+│                Spring Data JPA + Hibernate (OSIV disabled)                 │
+└────────────────────────────────────┬───────────────────────────────────────┘
+                                     │ JDBC
+                                     ▼
+                ┌────────────────────────────────────────┐
+                │  PostgreSQL 16 (Prod / Docker Compose) │
+                │  H2 In-Memory  (Local Dev / CI Tests)  │
+                └────────────────────────────────────────┘
+```
+
+---
+
+## Key Features
+
+### Backend (`Java 21` · `Spring Boot 3.5.7`)
+- **Stateless JWT Security:** Spring Security 6 filter chain with HS256 JWT signing (`jjwt 0.12`), `BCryptPasswordEncoder`, and strict per-user tenant isolation on every task query and mutation.
+- **Dynamic Filtering & Pagination:** Type-safe JPA `Specification<Task>` supporting case-insensitive keyword search (`q` across title, description, and category), `status`, `priority`, `category`, safe sort field whitelisting, and pagination.
+- **Aggregated User Analytics (`GET /api/tasks/stats`):** Real-time server-computed totals grouped by workflow status and priority, completion rate percentage, and overdue count for active tasks.
+- **Public Health Endpoint (`GET /api/health`):** Returns service status, identifier, JVM runtime version, and UTC timestamp for load balancers and container orchestrators.
+- **Semantic Error Handling:** Centralized `@RestControllerAdvice` mapping domain exceptions to clean HTTP responses (`400`, `401`, `403`, `404`, `409`, `500`) with field-level Bean Validation feedback.
+- **Interactive OpenAPI 3 / Swagger UI:** Full schema documentation and Bearer JWT authentication support at `/swagger-ui.html`.
+- **Automated Test Suite:** 22 JUnit 5 + Mockito unit tests and full end-to-end `@SpringBootTest` MockMvc integration tests covering auth, CRUD, search/filters, stats, health, and cross-user isolation.
+
+### Frontend (`React 19` · `TypeScript` · `Vite` · `Tailwind CSS`)
+- **Zero-Friction Interactive Demo Mode:** Loads immediately with 8 realistic software-engineering tasks (including overdue alerts), persisting changes in `localStorage` with one-click **Reset Demo**.
+- **Seamless Live API Switching:** Set `VITE_API_URL` to switch to JWT Sign In / Registration against a live Spring Boot backend.
+- **KPI Analytics Bar:** Live overview of Total Tasks, In Progress, Completed, High/Urgent Priority, Completion Rate %, and Overdue count.
+- **Kanban Board & Table Views:** Toggle between a 3-column workflow board (with 1-click status transitions) and a dense sortable table view.
+- **Live REST API Inspector:** Collapsible side drawer recording every operation (`GET /api/tasks`, `POST /api/tasks`, `PUT /api/tasks/:id`, `DELETE /api/tasks/:id`, `GET /api/tasks/stats`, `GET /api/health`) with method badges, status codes, latency, and copyable JSON payloads.
+
+---
+
+## REST API Endpoints
+
+| Method | Endpoint | Auth | Description |
+|--------|----------|------|-------------|
+| `GET` | `/api/health` | Public | Returns service health (`status`, `service`, `javaVersion`, `timestamp`) |
+| `POST` | `/api/auth/register` | Public | Registers a new user and returns a signed JWT Bearer token |
+| `POST` | `/api/auth/login` | Public | Authenticates credentials and returns a signed JWT Bearer token |
+| `GET` | `/api/tasks` | Bearer JWT | Paginated task listing with dynamic search, filters, and sorting |
+| `GET` | `/api/tasks/stats` | Bearer JWT | Aggregated metrics (`total`, `byStatus`, `byPriority`, `completionRate`, `overdueCount`) |
+| `GET` | `/api/tasks/{id}` | Bearer JWT | Fetches a single task owned by the authenticated user |
+| `POST` | `/api/tasks` | Bearer JWT | Creates a new task (`title`, `description`, `status`, `priority`, `category`, `dueDate`) |
+| `PUT` | `/api/tasks/{id}` | Bearer JWT | Updates an existing task owned by the authenticated user |
+| `DELETE` | `/api/tasks/{id}` | Bearer JWT | Permanently deletes a task owned by the authenticated user |
+
+### Query Parameters for `GET /api/tasks`
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `q` | `string` | — | Case-insensitive keyword search across `title`, `description`, and `category` |
+| `status` | `enum` | — | `PENDING`, `IN_PROGRESS`, `COMPLETED`, or `CANCELLED` |
+| `priority` | `enum` | — | `LOW`, `MEDIUM`, `HIGH`, or `URGENT` |
+| `category` | `string` | — | Exact category match (case-insensitive) |
+| `page` | `integer` | `0` | Zero-based page index |
+| `size` | `integer` | `20` | Items per page (`1`–`100`) |
+| `sortBy` | `string` | `createdAt` | `createdAt`, `updatedAt`, `dueDate`, `priority`, `status`, `title`, `category` |
+| `direction` | `string` | `DESC` | `ASC` or `DESC` |
+
+---
+
+## Quickstart (Docker Compose)
+
+Spin up PostgreSQL 16 + the Spring Boot API with a single command:
+
+```bash
+docker compose up --build
+```
+
+- **API Base URL:** `http://localhost:8080`
+- **Health Check:** `http://localhost:8080/api/health`
+- **Swagger UI:** `http://localhost:8080/swagger-ui.html`
+
+Override defaults via environment variables (`POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `JWT_SECRET`, `CORS_ALLOWED_ORIGINS`) as needed for production deployments.
+
+---
+
+## Local Development
+
+### Prerequisites
+- **Java 21 (JDK 21)**
+- **Node.js 22+** & npm
+
+### 1. Run the Backend (H2 in-memory dev profile)
+
+```bash
+cd backend
+
+# Linux / macOS
+./mvnw spring-boot:run
+
+# Windows (PowerShell)
+.\mvnw.cmd spring-boot:run
+```
+
+Run the full unit & integration test suite:
+
+```bash
+cd backend
+./mvnw test      # or .\mvnw.cmd test on Windows
+```
+
+### 2. Run the Frontend
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173`.
+
+- By default (with `VITE_API_URL` unset), the app runs in **Interactive Demo Mode**.
+- To connect to your local Spring Boot API, create `frontend/.env.local`:
+
+```env
+VITE_API_URL=http://localhost:8080
+```
+
+Build the static production bundle (`frontend/dist`):
+
+```bash
+cd frontend
+npm run build
+```
+
+---
+
+## Project Structure
+
+```text
+Task-Manager/
+├── .github/workflows/ci.yml        # Parallel Backend (JDK 21) & Frontend (Node 22) CI
+├── docker-compose.yml              # PostgreSQL 16 + Spring Boot API stack
+├── backend/
+│   ├── Dockerfile                  # Multi-stage Maven + Temurin 21 JRE Alpine image
+│   ├── pom.xml                     # Spring Boot 3.5.7 / Java 21 dependencies
+│   └── src/
+│       ├── main/java/com/cezar/taskapi/
+│       │   ├── config/             # SecurityConfig, CorsConfig, JwtFilter, OpenApi, ExceptionHandler
+│       │   ├── controller/         # AuthController, TaskController, UserController, HealthController
+│       │   ├── dto/                # Request/Response DTOs & Java 21 Records
+│       │   ├── exception/          # Semantic domain exceptions (401/403/404/409)
+│       │   ├── model/              # Task, User, TaskStatus, TaskPriority
+│       │   ├── repository/         # JpaRepository + JpaSpecificationExecutor
+│       │   └── service/            # AuthService, TaskService, UserService, JwtService
+│       └── test/java/com/cezar/taskapi/
+│           ├── controller/         # Web & End-to-End Integration Tests
+│           └── service/            # Unit Tests (JUnit 5 + Mockito)
+└── frontend/
+    ├── src/
+    │   ├── components/             # Header, KpiBar, FilterToolbar, KanbanBoard, TaskTable, TaskModal, ApiExplorerDrawer, AuthModal
+    │   ├── data/                   # Realistic seeded engineering tasks
+    │   ├── services/               # Dual-mode API client (Demo Sandbox & Live JWT REST)
+    │   ├── types/                  # TypeScript API contracts
+    │   └── utils/                  # Analytics & formatting helpers
+    └── vite.config.ts
+```
+
+---
+
+## Author
+
+**Cezar Novaes**
+- GitHub: [@cezarnovaes](https://github.com/cezarnovaes)
+- LinkedIn: [Cezar Novaes](https://linkedin.com/in/cezar-novaes-12a898193/)
+
+## License
+
+This project is licensed under the [MIT License](LICENSE.txt).

@@ -4,19 +4,18 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
-@Schema(description = "Dados para login")
+@Schema(description = "Credentials required to authenticate a user")
 public class LoginRequest {
 
-    @Schema(description = "Email do usuario", example = "joao@email.com")
-    @NotBlank(message = "Email e obrigatorio")
-    @Email(message = "Email invalido")
+    @Schema(description = "Registered email address", example = "alex@engineering.dev")
+    @NotBlank(message = "Email is required")
+    @Email(message = "Email must be a valid address")
     private String email;
 
-    @Schema(description = "Senha do usuario", example = "senha123")
-    @NotBlank(message = "Senha e obrigatoria")
+    @Schema(description = "Account password", example = "securePass123")
+    @NotBlank(message = "Password is required")
     private String password;
 
-    // Getters e Setters
     public String getEmail() {
         return email;
     }

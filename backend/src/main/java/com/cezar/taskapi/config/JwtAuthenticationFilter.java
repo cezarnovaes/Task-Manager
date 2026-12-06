@@ -59,7 +59,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 }
             }
         } catch (Exception e) {
-            logger.error("Erro ao processar token JWT: " + e.getMessage());
+            logger.warn("Failed to process JWT token: " + e.getMessage());
         }
 
         filterChain.doFilter(request, response);

@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/auth")
-@Tag(name = "Autenticacao", description = "Endpoints para registro e login de usuarios")
+@Tag(name = "Authentication", description = "User registration and stateless JWT login endpoints")
 public class AuthController {
 
     private final AuthService authService;
@@ -27,11 +27,12 @@ public class AuthController {
     }
 
     @PostMapping("/register")
-    @Operation(summary = "Registrar novo usuario", description = "Cria um novo usuario e retorna token JWT")
+    @Operation(summary = "Register a new user", description = "Creates a new account with BCrypt-hashed credentials and returns a signed JWT token")
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "201", description = "Usuario criado com sucesso",
+            @ApiResponse(responseCode = "201", description = "User registered successfully",
                     content = @Content(schema = @Schema(implementation = AuthResponse.class))),
-            @ApiResponse(responseCode = "400", description = "Dados invalidos ou email ja cadastrado")
+            @ApiResponse(responseCode = "400", description = "Invalid registration payload"),
+            @ApiResponse(responseCode = "409", description = "Email is already registered")
     })
     public ResponseEntity<AuthResponse> register(@Valid @RequestBody RegisterRequest request) {
         AuthResponse response = authService.register(request);
@@ -39,11 +40,12 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    @Operation(summary = "Login", description = "Autentica usuario e retorna token JWT")
+    @Operation(summary = "Authenticate user", description = "Verifies user credentials and issues a signed JWT Bearer token")
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Login realizado com sucesso",
+            @ApiResponse(responseCode = "200", description = "Authentication successful",
                     content = @Content(schema = @Schema(implementation = AuthResponse.class))),
-            @ApiResponse(responseCode = "400", description = "Email ou senha invalidos")
+            @ApiResponse(responseCode = "400", description = "Invalid login payload"),
+            @ApiResponse(responseCode = "401", description = "Invalid email or password")
     })
     public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest request) {
         AuthResponse response = authService.login(request);

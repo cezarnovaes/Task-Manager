@@ -5,19 +5,16 @@ FROM maven:3.9-eclipse-temurin-21-alpine AS build
 
 WORKDIR /app
 
-# Copia arquivos de dependência primeiro (cache de layers)
+# Copy dependency descriptors first for Docker layer caching
 COPY pom.xml .
 COPY .mvn .mvn
 COPY mvnw .
 
-# Baixa dependências (cacheia se pom.xml não mudar)
 RUN mvn dependency:go-offline -B
 
-# Copia código fonte
+# Copy source code and package JAR
 COPY src ./src
-
-# Build do projeto
-RUN mvn clean package -DskipTests
+RUN mvn clean package -DskipTests -B
 
 # ===========================
 # Stage 2: Runtime
@@ -26,11 +23,8 @@ FROM eclipse-temurin:21-jre-alpine
 
 WORKDIR /app
 
-# Copia o JAR do stage de build
 COPY --from=build /app/target/*.jar app.jar
 
-# Expõe a porta
 EXPOSE 8080
 
-# Comando para executar
 ENTRYPOINT ["java", "-jar", "-Dspring.profiles.active=prod", "app.jar"]

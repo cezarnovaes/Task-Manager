@@ -1,5 +1,5 @@
 # ===========================
-# Java / Spring Boot
+# Java / Spring Boot / Maven
 # ===========================
 *.class
 *.jar
@@ -7,58 +7,52 @@
 *.ear
 *.log
 target/
+bin/
+log/
 !.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
 
 # ===========================
-# IDE - Eclipse
+# IDEs (Eclipse, IntelliJ, VS Code)
 # ===========================
 .metadata
-bin/
+.settings/
+.classpath
+.project
+.factorypath
+.loadpath
+.recommenders
+.idea/
+*.iml
+.vscode/
+local.properties
 tmp/
 *.tmp
 *.bak
 *.swp
 *~.nib
-local.properties
-.settings/
-.loadpath
-.recommenders
-.classpath
-.project
-.factorypath
 
 # ===========================
-# IDE - VS Code
-# ===========================
-.vscode/
-
-# ===========================
-# Maven
-# ===========================
-log/
-target/
-
-# ===========================
-# Node / Frontend (futuro)
+# Node / React / Vite Frontend
 # ===========================
 node_modules/
 dist/
+dist-ssr/
 build/
 .npm
 .eslintcache
+*.tsbuildinfo
 *.local
 
 # ===========================
-# Environment / Secrets
+# Environment / Local Secrets
 # ===========================
 .env
 .env.local
 .env.*.local
 *.env
 application-local.properties
-application-prod.properties
 
 # ===========================
 # OS Generated
@@ -72,24 +66,15 @@ ehthumbs.db
 Thumbs.db
 
 # ===========================
-# Logs
+# Logs & Coverage
 # ===========================
 logs/
-*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-
-# ===========================
-# Test Coverage
-# ===========================
 coverage/
 *.lcov
 .nyc_output
-
-# ===========================
-# Misc
-# ===========================
 *.pid
 *.seed
 *.pid.lock

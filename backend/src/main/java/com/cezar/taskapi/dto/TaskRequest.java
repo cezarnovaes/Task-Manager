@@ -6,30 +6,33 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 
-@Schema(description = "Dados para criar ou atualizar tarefa")
+@Schema(description = "Payload for creating or updating a task")
 public class TaskRequest {
 
-    @Schema(description = "Titulo da tarefa", example = "Estudar Spring Boot")
-    @NotBlank(message = "Titulo e obrigatorio")
-    @Size(min = 3, max = 200, message = "Titulo deve ter entre 3 e 200 caracteres")
+    @Schema(description = "Short title describing the task", example = "Optimize PostgreSQL query indexes")
+    @NotBlank(message = "Title is required")
+    @Size(min = 3, max = 200, message = "Title must be between 3 and 200 characters")
     private String title;
 
-    @Schema(description = "Descricao detalhada", example = "Completar tutorial de API REST")
-    @Size(max = 2000, message = "Descricao pode ter no maximo 2000 caracteres")
+    @Schema(description = "Detailed description of the task", example = "Add composite B-tree index on (user_id, status, due_date)")
+    @Size(max = 2000, message = "Description must be at most 2000 characters")
     private String description;
 
-    @Schema(description = "Status da tarefa", example = "PENDING")
+    @Schema(description = "Current workflow status", example = "IN_PROGRESS")
     private TaskStatus status;
 
-    @Schema(description = "Prioridade da tarefa", example = "HIGH")
+    @Schema(description = "Task priority level", example = "HIGH")
     private TaskPriority priority;
 
-    @Schema(description = "Data de vencimento", example = "2024-12-31T23:59:59")
-    private LocalDateTime dueDate;
+    @Schema(description = "Optional engineering category or tag", example = "Database")
+    @Size(max = 64, message = "Category must be at most 64 characters")
+    private String category;
 
-    // Getters e Setters
+    @Schema(description = "Optional target due date (ISO-8601 date)", example = "2026-12-31")
+    private LocalDate dueDate;
+
     public String getTitle() {
         return title;
     }
@@ -62,11 +65,19 @@ public class TaskRequest {
         this.priority = priority;
     }
 
-    public LocalDateTime getDueDate() {
+    public String getCategory() {
+        return category;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
+    }
+
+    public LocalDate getDueDate() {
         return dueDate;
     }
 
-    public void setDueDate(LocalDateTime dueDate) {
+    public void setDueDate(LocalDate dueDate) {
         this.dueDate = dueDate;
     }
 }

@@ -38,10 +38,6 @@ public class User implements UserDetails {
         createdAt = LocalDateTime.now();
     }
 
-    // ===========================
-    // UserDetails Implementation
-    // ===========================
-
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return List.of(new SimpleGrantedAuthority("ROLE_USER"));
@@ -49,7 +45,7 @@ public class User implements UserDetails {
 
     @Override
     public String getUsername() {
-        return email; // Usamos email como username
+        return email;
     }
 
     @Override
@@ -71,10 +67,6 @@ public class User implements UserDetails {
     public boolean isEnabled() {
         return true;
     }
-
-    // ===========================
-    // Getters e Setters
-    // ===========================
 
     public Long getId() {
         return id;
